@@ -20,7 +20,7 @@ fun OpenGmailAppScreen() {
     ) {
         Button(
             onClick = {OpenGmailApp.open(
-                title = "Tsting",
+                title = "Testing",
                 body = "Body for testing",
                 onComplete = {
 

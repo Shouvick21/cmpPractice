@@ -6,13 +6,12 @@ import com.datastore.app.di.secureStoreModule
 import com.example.practicecmp1.OpenDifferentApp.ProvideOpenGmailApp
 import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
+import org.koin.dsl.KoinConfiguration
+import org.koin.dsl.koinConfiguration
 
 
-fun initKoin(
-    config : (KoinApplication.() -> Unit)? = null
-){
-    startKoin {
-        config?.invoke(this)
+fun createKoinConfiguration()  : KoinConfiguration{
+    return koinConfiguration {
         modules(
             secureStoreModule(),
             dataStoreModule(),
@@ -20,5 +19,4 @@ fun initKoin(
                     ProvideOpenGmailApp()
         )
     }
-
 }

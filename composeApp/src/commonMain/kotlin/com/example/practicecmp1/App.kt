@@ -10,15 +10,23 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import com.datastore.app.dataStore.DataStoreScreen
 import com.example.practicecmp1.OpenDifferentApp.OpenGmailAppScreen
+import com.example.practicecmp1.core_di.createKoinConfiguration
 import com.example.practicecmp1.mokoPermission.PermissionScreen
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.KoinMultiplatformApplication
+import org.koin.core.annotation.KoinExperimentalAPI
 
+@OptIn(KoinExperimentalAPI::class)
 @Composable
 @Preview
 fun App() {
-//    DataStoreScreen()
+    KoinMultiplatformApplication(
+        config = createKoinConfiguration(),
+    ){
+        //    DataStoreScreen()
 //    PermissionScreen()
-    OpenGmailAppScreen()
+        OpenGmailAppScreen()
+    }
 }
 
 
