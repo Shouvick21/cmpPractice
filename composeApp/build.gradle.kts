@@ -7,6 +7,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.swiftKlibs)
 }
 
 kotlin {
@@ -25,6 +27,14 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
+        }
+
+        iosTarget.compilations{
+            val main by getting{
+                cinterops{
+                    create("sms")
+                }
+            }
         }
     }
     
@@ -64,6 +74,8 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
 
+            implementation(libs.compose.navigation)
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -100,5 +112,12 @@ android {
 
 dependencies {
     debugImplementation(compose.uiTooling)
+}
+
+swiftklib {
+    create("sms") {
+        path = file("../iosApp/iosApp/sms")
+        packageName("com.example.practicecmp1.sms")
+    }
 }
 

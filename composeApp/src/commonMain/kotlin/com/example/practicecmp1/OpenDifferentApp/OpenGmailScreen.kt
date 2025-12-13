@@ -13,6 +13,7 @@ import org.koin.compose.koinInject
 @Composable
 fun OpenGmailAppScreen() {
     val OpenGmailApp = koinInject<OpenGmailApp>()
+    val openMessageApp = koinInject<OpenMessageApp>()
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -28,6 +29,14 @@ fun OpenGmailAppScreen() {
             )}
         ){
             Text("Open Gmail")
+        }
+        Button(
+            onClick = {openMessageApp.open(
+                phoneNumber = "8481869295",
+                text = "Testing"
+            )}
+        ){
+            Text("Open Message App")
         }
     }
 
