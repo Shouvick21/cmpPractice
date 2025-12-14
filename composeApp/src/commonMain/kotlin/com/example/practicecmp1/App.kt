@@ -19,6 +19,7 @@ import com.example.practicecmp1.cmpNavigationDeepLinking.NavRoot
 import com.example.practicecmp1.core_di.createKoinConfiguration
 import com.example.practicecmp1.mokoPermission.PermissionScreen
 import com.example.practicecmp1.post.dialerLauncher.DialerScreen
+import com.example.practicecmp1.post.locationManager.LocationScreen
 import com.example.practicecmp1.sharedViewModel.sharedViewModelModule
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.KoinMultiplatformApplication
@@ -36,7 +37,8 @@ fun App() {
 //        OpenGmailAppScreen()
 //        NavRoot()
 //        NavigationCV()
-        DialerScreen()
+//        DialerScreen()
+        LocationScreen()
 
     }
 
