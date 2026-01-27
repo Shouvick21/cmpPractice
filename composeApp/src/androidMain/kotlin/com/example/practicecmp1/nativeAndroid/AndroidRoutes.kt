@@ -3,7 +3,6 @@ package com.example.practicecmp1.nativeAndroid
 import kotlinx.serialization.Serializable
 
 @Serializable
-
 sealed class AndroidRoutes() {
     @Serializable
     data object Screen1 : AndroidRoutes()
@@ -23,6 +22,4 @@ sealed class AndroidRoutes() {
     @Serializable
     data object SharedScreenEntry : AndroidRoutes()
 
-
-//
 }

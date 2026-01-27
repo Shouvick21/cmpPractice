@@ -149,7 +149,7 @@ struct IOSScreen5: View {
             Text("native Screen 5")
 
             Button("Go to Shared Screen") {
-                path.append(AppRoute.shared) // 🔥 REQUIRED
+                path.append(AppRoute.shared)
             }
         }
     }

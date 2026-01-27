@@ -2,8 +2,8 @@ package com.example.practicecmp1.shareScreen
 
 import kotlinx.serialization.Serializable
 
+@Serializable
 sealed class SharedRoutes() {
-
     @Serializable
     data object SharedScreen1 : SharedRoutes()
 
